@@ -90,12 +90,52 @@
   .mascote-wrap{display:flex;justify-content:center}
   .mascote-card{
     background:var(--branco);border-radius:28px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.28);
-    transform:rotate(2deg);max-width:400px;width:100%;
+    max-width:400px;width:100%;
+    animation:flutuar 5.5s ease-in-out infinite;
   }
-  .mascote-card img{border-radius:18px}
+  .mascote-card img{
+    border-radius:18px;
+    transform-origin:50% 92%;
+    animation:balanco 3.8s ease-in-out infinite;
+  }
+  @keyframes flutuar{
+    0%,100%{transform:rotate(2deg) translateY(0)}
+    50%{transform:rotate(1.2deg) translateY(-9px)}
+  }
+  @keyframes balanco{
+    0%,100%{transform:rotate(-1.4deg)}
+    50%{transform:rotate(1.4deg)}
+  }
+
+  /* Ajudante fixo do mascote */
+  .ajudante{
+    position:fixed;left:16px;bottom:16px;z-index:55;
+    display:flex;align-items:center;gap:9px;
+    animation:flutuar-suave 4.5s ease-in-out infinite;
+  }
+  .ajudante .robo{
+    width:58px;height:58px;flex:none;border-radius:50%;overflow:hidden;
+    background:var(--branco);border:2px solid var(--lilas);
+    box-shadow:0 8px 20px rgba(0,0,0,.22);
+  }
+  .ajudante .robo img{width:100%;height:100%;object-fit:cover}
+  .ajudante .balao{
+    background:var(--branco);color:var(--roxo);font-weight:700;font-size:.85rem;line-height:1.3;
+    padding:8px 13px;border-radius:14px;border:1px solid var(--lilas);
+    box-shadow:0 8px 20px rgba(0,0,0,.16);max-width:190px;
+  }
+  .ajudante .balao small{display:block;color:var(--texto-suave);font-weight:600;font-size:.76rem}
+  @keyframes flutuar-suave{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+  }
+  @media (max-width:600px){
+    .ajudante .balao{display:none}
+    .ajudante .robo{width:50px;height:50px}
+  }
 
   /* ---------- Seções ---------- */
-  section{padding:72px 0}
+  section{padding:72px 0;scroll-margin-top:78px}
   .titulo-secao{text-align:center;max-width:44rem;margin:0 auto 44px}
   .titulo-secao h2{font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--roxo);font-weight:800;letter-spacing:-.4px}
   .titulo-secao p{color:var(--texto-suave);margin-top:10px;font-size:1.05rem}
@@ -139,6 +179,40 @@
   .recurso h3{color:var(--roxo);font-size:1.08rem;margin-bottom:6px}
   .recurso p{color:var(--texto-suave);font-size:.95rem}
 
+  /* ---------- Em constante desenvolvimento ---------- */
+  .dev-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+  @media (max-width:860px){.dev-grid{grid-template-columns:1fr}}
+  .janela-codigo{
+    background:#1b1430;border-radius:16px;overflow:hidden;box-shadow:var(--sombra);
+    display:flex;flex-direction:column;
+  }
+  .janela-topo{
+    display:flex;align-items:center;gap:7px;background:#251b42;padding:12px 16px;
+  }
+  .janela-topo i{width:12px;height:12px;border-radius:50%;display:block}
+  .janela-topo i:nth-child(1){background:#ff5f57}
+  .janela-topo i:nth-child(2){background:#febc2e}
+  .janela-topo i:nth-child(3){background:#28c840}
+  .janela-topo span{margin-left:8px;color:#a79fd1;font-size:.82rem;font-weight:600}
+  .janela-codigo pre{
+    padding:20px 22px;overflow-x:auto;flex:1;
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:.88rem;line-height:1.65;color:#e6e1ff;
+  }
+  .janela-codigo .cm{color:#8f86b8}
+  .janela-codigo .kw{color:#c4b5fd}
+  .janela-codigo .fn{color:#7dd3fc}
+  .janela-codigo .st{color:#86efac}
+  .codigo-nota{font-size:.85rem;color:var(--texto-suave);text-align:center;margin-top:12px}
+  .metricas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:480px){.metricas{grid-template-columns:1fr}}
+  .metrica{
+    background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
+    padding:24px 22px;box-shadow:var(--sombra);display:flex;flex-direction:column;justify-content:center;
+  }
+  .metrica .valor{font-size:2rem;font-weight:800;color:var(--violeta);line-height:1.1}
+  .metrica .rotulo{color:var(--texto-suave);font-size:.95rem;margin-top:6px}
+
   /* ---------- CTA final / contato ---------- */
   .cta-final{
     background:linear-gradient(135deg,var(--roxo-escuro),var(--violeta));
@@ -166,6 +240,13 @@
   }
   .wa-flutuante:hover{transform:scale(1.07)}
   .wa-flutuante svg{width:30px;height:30px}
+
+  /* Menos movimento para quem prefere */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .mascote-card,.mascote-card img,.ajudante{animation:none}
+    .btn-wa,.wa-flutuante{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -177,7 +258,8 @@
       <a href="#para-quem">Para quem é</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#recursos">Recursos</a>
-      <a href="#contato">Contato</a>
+      <a href="#desenvolvimento">Novidades</a>
+      <a href="#contato">Demonstração</a>
     </nav>
     <a class="btn-wa pequeno" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
@@ -312,6 +394,49 @@
   </div>
 </section>
 
+<!-- EM CONSTANTE DESENVOLVIMENTO -->
+<section id="desenvolvimento" class="fundo-lilas">
+  <div class="container">
+    <div class="titulo-secao">
+      <h2>Em constante desenvolvimento</h2>
+      <p>O 2kclick é testado e melhorado sem parar. Cada pedido que chega, cada situação real de quem vende, vira aprendizado — e o sistema evolui junto com o seu negócio.</p>
+    </div>
+    <div class="dev-grid">
+      <div>
+        <div class="janela-codigo" role="img" aria-label="Trecho ilustrativo de código mostrando como um pedido novo é tratado: aparece no painel, avisa no WhatsApp e fica registrado">
+          <div class="janela-topo" aria-hidden="true"><i></i><i></i><i></i><span>pedidos.js — por dentro do 2kclick</span></div>
+          <pre><code><span class="cm">// assim o 2kclick trata cada pedido novo</span>
+<span class="kw">function</span> <span class="fn">receberPedido</span>(pedido) {
+  painel.<span class="fn">mostrar</span>(pedido);       <span class="cm">// organizado, na hora</span>
+  whatsapp.<span class="fn">avisar</span>(<span class="st">"Pedido novo chegando!"</span>);
+  relatorio.<span class="fn">registrar</span>(pedido);   <span class="cm">// nada se perde</span>
+  <span class="kw">return</span> <span class="st">"pronto para preparar"</span>;
+}</code></pre>
+        </div>
+        <p class="codigo-nota">Trecho ilustrativo — nos bastidores, o sistema é testado todos os dias.</p>
+      </div>
+      <div class="metricas">
+        <div class="metrica">
+          <span class="valor">0%</span>
+          <span class="rotulo">de comissão por pedido — a venda é 100% sua</span>
+        </div>
+        <div class="metrica">
+          <span class="valor">24/7</span>
+          <span class="rotulo">sua loja no ar, recebendo pedidos a qualquer hora</span>
+        </div>
+        <div class="metrica">
+          <span class="valor">3 passos</span>
+          <span class="rotulo">para colocar a sua loja no ar e começar a vender</span>
+        </div>
+        <div class="metrica">
+          <span class="valor">100% celular</span>
+          <span class="rotulo">o cliente pede pelo celular, sem baixar aplicativo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA FINAL / CONTATO -->
 <section id="contato" style="padding-top:0">
   <div class="container">
@@ -323,7 +448,8 @@
         Peça uma demonstração
       </a>
       <p class="contato">
-        WhatsApp: <a href="https://wa.me/5585987653651" target="_blank" rel="noopener">(85) 98765-3651</a><br>
+        Demonstração: <a href="https://wa.me/5585987653651" target="_blank" rel="noopener">WhatsApp (85) 98765-3651</a><br>
+        Suporte: <a href="https://wa.me/5585996989287" target="_blank" rel="noopener">WhatsApp (85) 99698-9287</a><br>
         E-mail: <a href="mailto:kinforsistema@gmail.com">kinforsistema@gmail.com</a>
       </p>
     </div>
@@ -338,6 +464,11 @@
     <small>© 2026 2kclick — Todos os direitos reservados.</small>
   </div>
 </footer>
+
+<a class="ajudante" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener" aria-label="Pedir uma demonstração do 2kclick no WhatsApp">
+  <span class="robo"><img src="assets/mascote-2kclick.webp" alt="" width="116" height="116"></span>
+  <span class="balao">Oi! Eu sou o robozinho do 2kclick 🤖<small>Toque aqui e peça sua demonstração →</small></span>
+</a>
 
 <a class="wa-flutuante" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
