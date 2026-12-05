@@ -39,6 +39,8 @@
   }
   img{max-width:100%;display:block}
   a{text-decoration:none}
+  ::selection{background:var(--violeta);color:#fff}
+  :focus-visible{outline:3px solid var(--violeta-claro);outline-offset:2px}
   .container{width:min(1120px,92%);margin:0 auto}
 
   /* ---------- Topo ---------- */
@@ -46,12 +48,13 @@
     position:sticky;top:0;z-index:50;
     background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--lilas);
+    box-shadow:0 2px 14px rgba(76,29,149,.06);
   }
   .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
   .logo{font-size:1.7rem;font-weight:800;color:var(--roxo);letter-spacing:-.5px}
   .logo span{color:var(--violeta)}
   .topo nav{display:flex;gap:26px}
-  .topo nav a{color:var(--texto-suave);font-weight:600;font-size:.98rem}
+  .topo nav a{color:var(--texto-suave);font-weight:600;font-size:.98rem;transition:color .15s ease}
   .topo nav a:hover{color:var(--violeta)}
   @media (max-width:720px){.topo nav{display:none}}
 
@@ -67,47 +70,137 @@
 
   /* ---------- Hero ---------- */
   .hero{
+    position:relative;
     background:linear-gradient(135deg,var(--roxo-escuro) 0%,var(--roxo) 55%,var(--violeta) 100%);
     color:var(--branco);overflow:hidden;
   }
-  .hero-grid{
-    display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
-    padding:64px 0 72px;
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(620px 320px at 88% -6%,rgba(196,181,253,.38),rgba(196,181,253,0) 70%),
+      radial-gradient(520px 280px at -12% 112%,rgba(167,139,250,.30),rgba(167,139,250,0) 70%);
   }
-  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center;padding:44px 0 52px}}
+  .hero .container{position:relative}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+    padding:68px 0 84px;
+  }
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center;padding:46px 0 56px;gap:36px}}
   .hero .selo{
     display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
-    padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px;
+    padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:20px;
   }
-  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;font-weight:800;letter-spacing:-.5px}
+  .hero h1{font-size:clamp(2.05rem,4.6vw,3.25rem);line-height:1.14;font-weight:800;letter-spacing:-.5px}
   .hero h1 em{font-style:normal;color:var(--violeta-claro)}
-  .hero p{margin:20px 0 30px;font-size:1.13rem;color:#e6e1ff;max-width:34rem}
+  .hero p{margin:22px 0 32px;font-size:1.13rem;color:#e6e1ff;max-width:34rem}
   @media (max-width:860px){.hero p{margin-left:auto;margin-right:auto}}
-  .hero .garantias{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:.95rem;color:#ddd6fe}
+  .hero .garantias{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:.95rem;color:#ddd6fe}
   @media (max-width:860px){.hero .garantias{justify-content:center}}
   .hero .garantias li{list-style:none}
   .hero .garantias li::before{content:"✓ ";color:var(--verde-wa);font-weight:800}
-  .mascote-wrap{display:flex;justify-content:center}
-  .mascote-card{
-    background:var(--branco);border-radius:28px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.28);
-    max-width:400px;width:100%;
-    animation:flutuar 5.5s ease-in-out infinite;
+
+  /* Palco do mascote (2kliczinho) */
+  .mascote-palco{position:relative;max-width:440px;margin:0 auto;padding-bottom:24px}
+  @media (max-width:860px){.mascote-palco{max-width:330px}}
+  .mascote-palco::before{
+    content:"";position:absolute;inset:-9% -11% 4%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(196,181,253,.55),rgba(196,181,253,0) 72%);
+    filter:blur(5px);
   }
-  .mascote-card img{
-    border-radius:18px;
-    transform-origin:50% 92%;
-    animation:balanco 3.8s ease-in-out infinite;
+  .enfeite{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+  .enfeite.e1{width:16px;height:16px;left:-16px;top:24%;background:rgba(255,255,255,.35);animation:flutuar-suave 5s ease-in-out infinite}
+  .enfeite.e2{width:11px;height:11px;right:4%;bottom:20%;border:2px solid rgba(255,255,255,.45);animation:flutuar-suave 6.5s ease-in-out infinite reverse}
+  .mascote-flutua{position:relative;z-index:1;animation:flutuar 5.5s ease-in-out infinite}
+  .mascote-frame{
+    position:relative;aspect-ratio:4/5.08;overflow:hidden;
+    border-radius:999px 999px 26px 26px;
+    background:linear-gradient(180deg,#fdfcff,#eae5fb);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 30px 60px rgba(23,6,54,.45),0 0 0 10px rgba(255,255,255,.07);
+    perspective:900px;cursor:pointer;
   }
+  .mascote-anim{position:absolute;inset:0;will-change:transform}
+  .mascote-anim img{
+    position:absolute;width:143.5%;max-width:none;left:-12.6%;top:-6.8%;
+  }
+  /* Gracinhas do mascote (só transform/opacity) */
+  .mascote-anim.tr-pulo{animation:mkPulo 1s ease}
+  .mascote-anim.tr-giro{animation:mkGiro 1s ease}
+  .mascote-anim.tr-aceno{animation:mkAceno .9s ease;transform-origin:50% 92%}
+  .mascote-anim.tr-rir{animation:mkRir .55s ease-in-out 2}
+  .mascote-anim.tr-pensar{animation:mkPensar 1.7s ease-in-out;transform-origin:50% 90%}
+  @keyframes mkPulo{
+    0%{transform:translateY(0) scale(1,1)}
+    30%{transform:translateY(6px) scale(1.05,.92)}
+    55%{transform:translateY(-26px) scale(.97,1.04)}
+    80%{transform:translateY(0) scale(1.02,.98)}
+    100%{transform:translateY(0) scale(1,1)}
+  }
+  @keyframes mkGiro{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+  @keyframes mkAceno{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+  @keyframes mkRir{
+    0%,100%{transform:rotate(0) translateY(0)}
+    25%{transform:rotate(-3deg) translateY(-3px)}
+    50%{transform:rotate(3deg) translateY(0)}
+    75%{transform:rotate(-2deg) translateY(-3px)}
+  }
+  @keyframes mkPensar{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(4deg) translateY(2px)}}
+  /* Partículas de comemoração */
+  .mk-particulas{position:absolute;inset:0;pointer-events:none;z-index:4}
+  .mk-particulas i{
+    position:absolute;bottom:52%;font-style:normal;pointer-events:none;
+    animation:mkSobe 1.15s ease-out forwards;
+  }
+  @keyframes mkSobe{
+    0%{transform:translate(0,0) scale(.6);opacity:0}
+    18%{opacity:1}
+    100%{transform:translate(var(--dx),-72px) scale(1.15);opacity:0}
+  }
+  /* Selo de comissão zero */
+  .selo-comissao{
+    position:absolute;top:44px;right:-14px;z-index:3;
+    width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violeta),var(--roxo));
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-8deg);text-align:center;line-height:1.05;
+    border:2px solid rgba(255,255,255,.65);
+    box-shadow:0 12px 26px rgba(23,6,54,.4);
+  }
+  .selo-comissao strong{font-size:1.55rem;font-weight:800}
+  .selo-comissao small{font-size:.68rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  @media (max-width:860px){
+    .selo-comissao{width:78px;height:78px;top:30px;right:-8px}
+    .selo-comissao strong{font-size:1.25rem}
+  }
+  /* Balão de fala do mascote */
+  .mascote-balao{
+    position:absolute;top:4%;left:-3%;z-index:5;max-width:218px;
+    background:var(--branco);color:var(--roxo);font-weight:700;font-size:.95rem;line-height:1.3;
+    padding:10px 14px;border-radius:16px;box-shadow:0 14px 30px rgba(23,6,54,.35);
+    opacity:0;transform:translateY(8px) scale(.92);transform-origin:82% 100%;
+    transition:opacity .3s ease,transform .3s ease;pointer-events:none;
+  }
+  .mascote-balao::after{
+    content:"";position:absolute;right:28px;bottom:-7px;width:14px;height:14px;
+    background:var(--branco);transform:rotate(45deg);border-radius:2px;
+  }
+  .mascote-balao.visivel{opacity:1;transform:translateY(0) scale(1)}
+  @media (max-width:860px){.mascote-balao{left:0;max-width:196px;font-size:.88rem}}
+  /* Plaquinha com o nome do mascote */
+  .mascote-nome{
+    position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:5;
+    background:rgba(255,255,255,.97);border:1px solid var(--lilas);border-radius:999px;
+    padding:7px 18px;display:flex;align-items:baseline;gap:8px;white-space:nowrap;
+    box-shadow:0 12px 26px rgba(23,6,54,.35);
+  }
+  .mascote-nome strong{color:var(--roxo);font-size:1.02rem}
+  .mascote-nome span{color:var(--texto-suave);font-size:.82rem;font-weight:600}
   @keyframes flutuar{
-    0%,100%{transform:rotate(2deg) translateY(0)}
-    50%{transform:rotate(1.2deg) translateY(-9px)}
-  }
-  @keyframes balanco{
-    0%,100%{transform:rotate(-1.4deg)}
-    50%{transform:rotate(1.4deg)}
+    0%,100%{transform:rotate(1.2deg) translateY(0)}
+    50%{transform:rotate(.3deg) translateY(-9px)}
   }
 
-  /* Ajudante fixo do mascote */
+  /* Ajudante fixo (2kliczinho) */
   .ajudante{
     position:fixed;left:16px;bottom:16px;z-index:55;
     display:flex;align-items:center;gap:9px;
@@ -116,15 +209,22 @@
   .ajudante .robo{
     width:58px;height:58px;flex:none;border-radius:50%;overflow:hidden;
     background:var(--branco);border:2px solid var(--lilas);
-    box-shadow:0 8px 20px rgba(0,0,0,.22);
+    box-shadow:0 8px 20px rgba(0,0,0,.22);will-change:transform;
   }
-  .ajudante .robo img{width:100%;height:100%;object-fit:cover}
+  .ajudante .robo img{
+    width:100%;height:100%;object-fit:cover;
+    transform:scale(2.3);transform-origin:45% 32%;
+  }
+  .ajudante .robo.tr-pulo{animation:mkPuloMini .8s ease}
+  .ajudante .robo.tr-aceno{animation:mkAcenoMini .8s ease}
+  @keyframes mkPuloMini{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}70%{transform:translateY(1px)}}
+  @keyframes mkAcenoMini{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}65%{transform:rotate(8deg)}}
   .ajudante .balao{
     background:var(--branco);color:var(--roxo);font-weight:700;font-size:.85rem;line-height:1.3;
     padding:8px 13px;border-radius:14px;border:1px solid var(--lilas);
-    box-shadow:0 8px 20px rgba(0,0,0,.16);max-width:190px;
+    box-shadow:0 8px 20px rgba(0,0,0,.16);max-width:200px;
   }
-  .ajudante .balao small{display:block;color:var(--texto-suave);font-weight:600;font-size:.76rem}
+  .ajudante .balao small{display:block;color:var(--texto-suave);font-weight:600;font-size:.76rem;transition:opacity .3s ease}
   @keyframes flutuar-suave{
     0%,100%{transform:translateY(0)}
     50%{transform:translateY(-5px)}
@@ -135,17 +235,23 @@
   }
 
   /* ---------- Seções ---------- */
-  section{padding:72px 0;scroll-margin-top:78px}
-  .titulo-secao{text-align:center;max-width:44rem;margin:0 auto 44px}
+  section{padding:76px 0;scroll-margin-top:78px}
+  .titulo-secao{text-align:center;max-width:44rem;margin:0 auto 46px}
   .titulo-secao h2{font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--roxo);font-weight:800;letter-spacing:-.4px}
-  .titulo-secao p{color:var(--texto-suave);margin-top:10px;font-size:1.05rem}
+  .titulo-secao h2::after{
+    content:"";display:block;width:54px;height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--violeta),var(--violeta-claro));margin:14px auto 0;
+  }
+  .titulo-secao p{color:var(--texto-suave);margin-top:12px;font-size:1.05rem}
 
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   @media (max-width:760px){.cards{grid-template-columns:1fr}}
   .card{
     background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
     padding:34px 30px;box-shadow:var(--sombra);
+    transition:transform .18s ease,box-shadow .18s ease;
   }
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(76,29,149,.18)}
   .card .icone{font-size:2.4rem;margin-bottom:14px}
   .card h3{color:var(--roxo);font-size:1.3rem;margin-bottom:10px}
   .card p{color:var(--texto-suave)}
@@ -158,7 +264,9 @@
   .passo{
     background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
     padding:32px 26px;text-align:center;box-shadow:var(--sombra);position:relative;
+    transition:transform .18s ease,box-shadow .18s ease;
   }
+  .passo:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(76,29,149,.18)}
   .passo .numero{
     width:52px;height:52px;margin:0 auto 16px;border-radius:50%;
     background:linear-gradient(135deg,var(--violeta),var(--roxo));color:#fff;
@@ -174,7 +282,9 @@
   .recurso{
     background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
     padding:26px 24px;box-shadow:var(--sombra);
+    transition:transform .18s ease,box-shadow .18s ease;
   }
+  .recurso:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(76,29,149,.18)}
   .recurso .icone{font-size:1.9rem;margin-bottom:10px}
   .recurso h3{color:var(--roxo);font-size:1.08rem;margin-bottom:6px}
   .recurso p{color:var(--texto-suave);font-size:.95rem}
@@ -217,20 +327,26 @@
   .cta-final{
     background:linear-gradient(135deg,var(--roxo-escuro),var(--violeta));
     color:var(--branco);text-align:center;border-radius:26px;
-    padding:52px 28px;margin:0 auto;
+    padding:52px 28px;margin:0 auto;box-shadow:var(--sombra);
   }
   .cta-final h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
   .cta-final p{color:#e6e1ff;margin:14px auto 28px;max-width:36rem}
-  .contato{margin-top:22px;font-size:.98rem;color:#ddd6fe}
+  .contato{margin-top:22px;font-size:.98rem;color:#ddd6fe;line-height:1.9}
   .contato a{color:#fff;font-weight:600;text-decoration:underline}
 
   /* ---------- Rodapé ---------- */
-  footer{background:var(--roxo-escuro);color:#cdc4f5;padding:34px 0;margin-top:72px}
-  .rodape{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  footer{background:var(--roxo-escuro);color:#cdc4f5;padding:38px 0 30px;margin-top:76px}
+  .rodape{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
   .rodape .logo{color:#fff}
   .rodape .logo span{color:var(--violeta-claro)}
-  .rodape a{color:#fff;font-weight:600}
-  .rodape small{display:block;width:100%;text-align:center;margin-top:14px;color:#a79fd1}
+  .rodape nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .rodape nav a{color:#cdc4f5;font-weight:600;font-size:.94rem;transition:color .15s ease}
+  .rodape nav a:hover{color:#fff}
+  .rodape a.wa-rodape{color:#fff;font-weight:600}
+  .rodape small{
+    display:block;width:100%;text-align:center;margin-top:20px;padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.14);color:#a79fd1;font-size:.86rem;letter-spacing:.2px;
+  }
 
   /* Botão flutuante */
   .wa-flutuante{
@@ -244,8 +360,10 @@
   /* Menos movimento para quem prefere */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .mascote-card,.mascote-card img,.ajudante{animation:none}
-    .btn-wa,.wa-flutuante{transition:none}
+    .mascote-flutua,.mascote-anim,.ajudante,.ajudante .robo,.enfeite{animation:none!important}
+    .mascote-balao{transition:none}
+    .btn-wa,.wa-flutuante,.card,.passo,.recurso{transition:none}
+    .card:hover,.passo:hover,.recurso:hover{transform:none}
   }
 </style>
 </head>
@@ -285,10 +403,20 @@
         <li>Funciona no celular do cliente</li>
       </ul>
     </div>
-    <div class="mascote-wrap">
-      <div class="mascote-card">
-        <img src="assets/mascote-2kclick.webp" alt="Mascote do 2kclick acenando: um robozinho branco e roxo com o símbolo 2K no peito" width="800" height="800">
+    <div class="mascote-palco" id="palco">
+      <span class="enfeite e1" aria-hidden="true"></span>
+      <span class="enfeite e2" aria-hidden="true"></span>
+      <div class="mascote-flutua">
+        <div class="mascote-frame" id="mascoteFrame" title="Toque no 2kliczinho!">
+          <div class="mascote-anim" id="mascoteAnim">
+            <img src="assets/mascote-2kclick.webp" alt="2kliczinho, o mascote do 2kclick: um robozinho branco e roxo com o símbolo 2K no peito, acenando" width="1600" height="1600">
+          </div>
+        </div>
+        <span class="selo-comissao" aria-hidden="true"><strong>0%</strong><small>comissão</small></span>
       </div>
+      <div class="mascote-balao" id="mascoteBalao" aria-hidden="true">Oi! Eu sou o <strong>2kliczinho</strong>!</div>
+      <div class="mk-particulas" id="mkParticulas" aria-hidden="true"></div>
+      <div class="mascote-nome"><strong>2kliczinho</strong><span>seu ajudante de pedidos</span></div>
     </div>
   </div>
 </div>
@@ -461,19 +589,157 @@
   <div class="container rodape">
     <span class="logo">2k<span>click</span></span>
     <span>Loja online de pedidos para restaurantes, delivery, atacado e varejo.</span>
-    <a href="https://wa.me/5585987653651" target="_blank" rel="noopener">WhatsApp (85) 98765-3651</a>
-    <small>© 2026 2kclick — Todos os direitos reservados.</small>
+    <nav>
+      <a href="#para-quem">Para quem é</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#desenvolvimento">Novidades</a>
+      <a href="#contato">Demonstração</a>
+    </nav>
+    <a class="wa-rodape" href="https://wa.me/5585987653651" target="_blank" rel="noopener">WhatsApp (85) 98765-3651</a>
+    <small>© 2026 2kclick · Todos os direitos reservados.</small>
   </div>
 </footer>
 
 <a class="ajudante" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener" aria-label="Pedir uma demonstração do 2kclick no WhatsApp">
   <span class="robo"><img src="assets/mascote-2kclick.webp" alt="" width="116" height="116"></span>
-  <span class="balao">Oi! Eu sou o robozinho do 2kclick 🤖<small>Toque aqui e peça sua demonstração →</small></span>
+  <span class="balao">Oi! Eu sou o 2kliczinho 🤖<small id="ajudanteSub">Toque aqui e peça sua demonstração →</small></span>
 </a>
 
 <a class="wa-flutuante" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
 </a>
+
+<script>
+(function(){
+  "use strict";
+  var palco = document.getElementById('palco');
+  var anim = document.getElementById('mascoteAnim');
+  var balao = document.getElementById('mascoteBalao');
+  var frame = document.getElementById('mascoteFrame');
+  var camada = document.getElementById('mkParticulas');
+  var robo = document.querySelector('.ajudante .robo');
+  var sub = document.getElementById('ajudanteSub');
+  if(!palco || !anim || !balao) return;
+
+  var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduzMovimento){
+    balao.classList.add('visivel');
+    return;
+  }
+
+  var falas = [
+    'Oi! Eu sou o <strong>2kliczinho</strong>!',
+    'Aqui o pedido chega <strong>organizado</strong>, sem erro de anotação',
+    '<strong>Sem comissão</strong> por pedido — a venda é toda sua',
+    'Sua loja no ar em <strong>3 passos</strong>',
+    'Quer ver funcionando? <strong>Chama no WhatsApp!</strong>'
+  ];
+  var subs = [
+    'Toque aqui e peça sua demonstração →',
+    'Sem comissão por pedido',
+    'Sua loja no ar em 3 passos',
+    'Pedido organizado, sem erro'
+  ];
+  var truques = ['tr-pulo','tr-giro','tr-aceno','tr-rir','tr-pensar'];
+  var duracoes = {'tr-pulo':1000,'tr-giro':1000,'tr-aceno':900,'tr-rir':1100,'tr-pensar':1700};
+
+  var idxFala = 0, idxSub = 1, timers = [], abaVisivel = true, palcoVisivel = false;
+
+  function depois(fn, ms){
+    var t = setTimeout(fn, ms);
+    timers.push(t);
+    return t;
+  }
+  function limparTimers(){
+    for(var i=0;i<timers.length;i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+  function particulas(){
+    if(!camada) return;
+    var simbolos = ['♥','★','✦'];
+    var cores = ['#a78bfa','#25d366','#c4b5fd','#ffffff'];
+    for(var i=0;i<6;i++){
+      var s = document.createElement('i');
+      s.textContent = simbolos[i % simbolos.length];
+      s.style.left = (18 + Math.random()*58) + '%';
+      s.style.color = cores[i % cores.length];
+      s.style.fontSize = (13 + Math.random()*9) + 'px';
+      s.style.setProperty('--dx', (Math.random()*70 - 35) + 'px');
+      camada.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1250); })(s);
+    }
+  }
+  function mostrarFala(){
+    balao.innerHTML = falas[idxFala % falas.length];
+    idxFala++;
+    balao.classList.add('visivel');
+    depois(function(){ balao.classList.remove('visivel'); }, 3600);
+  }
+  function executarTruque(classe){
+    var cls = classe || truques[Math.floor(Math.random()*truques.length)];
+    for(var i=0;i<truques.length;i++) anim.classList.remove(truques[i]);
+    void anim.offsetWidth;
+    anim.classList.add(cls);
+    if(cls === 'tr-pulo') particulas();
+    mostrarFala();
+    depois(function(){ anim.classList.remove(cls); }, (duracoes[cls] || 1000) + 60);
+  }
+  function cicloHero(){
+    if(abaVisivel && palcoVisivel) executarTruque();
+    depois(cicloHero, 6500 + Math.random()*4500);
+  }
+  function cicloAjudante(){
+    if(abaVisivel && robo){
+      var cls = Math.random() < .5 ? 'tr-pulo' : 'tr-aceno';
+      robo.classList.remove('tr-pulo','tr-aceno');
+      void robo.offsetWidth;
+      robo.classList.add(cls);
+      setTimeout(function(){ robo.classList.remove(cls); }, 900);
+      if(sub){
+        sub.style.opacity = '0';
+        setTimeout(function(){
+          sub.textContent = subs[idxSub % subs.length];
+          idxSub++;
+          sub.style.opacity = '1';
+        }, 320);
+      }
+    }
+    depois(cicloAjudante, 11000 + Math.random()*6000);
+  }
+  function retomar(){
+    limparTimers();
+    depois(cicloHero, 900);
+    depois(cicloAjudante, 5000);
+  }
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entradas){
+      palcoVisivel = entradas[0].isIntersecting;
+    }, {threshold:.25}).observe(palco);
+  } else {
+    palcoVisivel = true;
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    abaVisivel = !document.hidden;
+    if(abaVisivel) retomar(); else limparTimers();
+  });
+
+  if(frame){
+    frame.addEventListener('click', function(){ executarTruque(); });
+  }
+
+  /* Boas-vindas: aceno + primeira fala + partículas */
+  depois(function(){
+    if(!abaVisivel) return;
+    executarTruque('tr-aceno');
+    particulas();
+    depois(cicloHero, 7000);
+    depois(cicloAjudante, 6000);
+  }, 1000);
+})();
+</script>
 
 </body>
 </html>
