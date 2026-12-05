@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2kclick — Loja online de pedidos para restaurantes, atacado e varejo</title>
+<meta name="description" content="2kclick é a sua loja online de pedidos: cadastre seus produtos, compartilhe seu link e receba pedidos organizados, sem comissão por pedido. Para restaurantes, delivery, atacado e varejo.">
+<meta name="keywords" content="loja online de pedidos, catálogo digital, pedidos online, delivery, cardápio digital, loja virtual, atacado, varejo, restaurantes">
+<meta name="author" content="2kclick">
+<meta name="theme-color" content="#4c1d95">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2kclick — Sua loja online para pedidos, sem comissão">
+<meta property="og:description" content="Cadastre seus produtos, compartilhe seu link e receba os pedidos organizados. Para restaurantes, delivery, atacado e varejo.">
+<meta property="og:image" content="assets/mascote-2kclick.webp">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/webp" href="assets/mascote-2kclick.webp">
+<style>
+  :root{
+    --roxo-escuro:#2e1065;
+    --roxo:#4c1d95;
+    --violeta:#7c3aed;
+    --violeta-claro:#a78bfa;
+    --lilas:#ede9fe;
+    --fundo:#faf9ff;
+    --texto:#1e1b2e;
+    --texto-suave:#5b5570;
+    --branco:#ffffff;
+    --verde-wa:#25d366;
+    --verde-wa-escuro:#1eb85a;
+    --sombra:0 10px 30px rgba(76,29,149,.14);
+    --raio:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--fundo);color:var(--texto);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none}
+  .container{width:min(1120px,92%);margin:0 auto}
+
+  /* ---------- Topo ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--lilas);
+  }
+  .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+  .logo{font-size:1.7rem;font-weight:800;color:var(--roxo);letter-spacing:-.5px}
+  .logo span{color:var(--violeta)}
+  .topo nav{display:flex;gap:26px}
+  .topo nav a{color:var(--texto-suave);font-weight:600;font-size:.98rem}
+  .topo nav a:hover{color:var(--violeta)}
+  @media (max-width:720px){.topo nav{display:none}}
+
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--verde-wa);color:#fff;font-weight:700;
+    padding:12px 22px;border-radius:999px;box-shadow:0 6px 18px rgba(37,211,102,.35);
+    transition:transform .15s ease,background .15s ease;font-size:1rem;
+  }
+  .btn-wa:hover{background:var(--verde-wa-escuro);transform:translateY(-2px)}
+  .btn-wa svg{width:20px;height:20px;flex:none}
+  .btn-wa.pequeno{padding:9px 18px;font-size:.92rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--roxo-escuro) 0%,var(--roxo) 55%,var(--violeta) 100%);
+    color:var(--branco);overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
+    padding:64px 0 72px;
+  }
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center;padding:44px 0 52px}}
+  .hero .selo{
+    display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;font-weight:800;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--violeta-claro)}
+  .hero p{margin:20px 0 30px;font-size:1.13rem;color:#e6e1ff;max-width:34rem}
+  @media (max-width:860px){.hero p{margin-left:auto;margin-right:auto}}
+  .hero .garantias{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:.95rem;color:#ddd6fe}
+  @media (max-width:860px){.hero .garantias{justify-content:center}}
+  .hero .garantias li{list-style:none}
+  .hero .garantias li::before{content:"✓ ";color:var(--verde-wa);font-weight:800}
+  .mascote-wrap{display:flex;justify-content:center}
+  .mascote-card{
+    background:var(--branco);border-radius:28px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.28);
+    transform:rotate(2deg);max-width:400px;width:100%;
+  }
+  .mascote-card img{border-radius:18px}
+
+  /* ---------- Seções ---------- */
+  section{padding:72px 0}
+  .titulo-secao{text-align:center;max-width:44rem;margin:0 auto 44px}
+  .titulo-secao h2{font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--roxo);font-weight:800;letter-spacing:-.4px}
+  .titulo-secao p{color:var(--texto-suave);margin-top:10px;font-size:1.05rem}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
+    padding:34px 30px;box-shadow:var(--sombra);
+  }
+  .card .icone{font-size:2.4rem;margin-bottom:14px}
+  .card h3{color:var(--roxo);font-size:1.3rem;margin-bottom:10px}
+  .card p{color:var(--texto-suave)}
+  .card ul{margin:14px 0 0 0}
+  .card li{list-style:none;color:var(--texto-suave);padding:3px 0}
+  .card li::before{content:"• ";color:var(--violeta);font-weight:800}
+
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:passo}
+  @media (max-width:860px){.passos{grid-template-columns:1fr}}
+  .passo{
+    background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
+    padding:32px 26px;text-align:center;box-shadow:var(--sombra);position:relative;
+  }
+  .passo .numero{
+    width:52px;height:52px;margin:0 auto 16px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violeta),var(--roxo));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;
+  }
+  .passo h3{color:var(--roxo);margin-bottom:8px;font-size:1.15rem}
+  .passo p{color:var(--texto-suave);font-size:.98rem}
+  .fundo-lilas{background:var(--lilas)}
+
+  .recursos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:960px){.recursos{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.recursos{grid-template-columns:1fr}}
+  .recurso{
+    background:var(--branco);border:1px solid var(--lilas);border-radius:var(--raio);
+    padding:26px 24px;box-shadow:var(--sombra);
+  }
+  .recurso .icone{font-size:1.9rem;margin-bottom:10px}
+  .recurso h3{color:var(--roxo);font-size:1.08rem;margin-bottom:6px}
+  .recurso p{color:var(--texto-suave);font-size:.95rem}
+
+  /* ---------- CTA final / contato ---------- */
+  .cta-final{
+    background:linear-gradient(135deg,var(--roxo-escuro),var(--violeta));
+    color:var(--branco);text-align:center;border-radius:26px;
+    padding:52px 28px;margin:0 auto;
+  }
+  .cta-final h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+  .cta-final p{color:#e6e1ff;margin:14px auto 28px;max-width:36rem}
+  .contato{margin-top:22px;font-size:.98rem;color:#ddd6fe}
+  .contato a{color:#fff;font-weight:600;text-decoration:underline}
+
+  /* ---------- Rodapé ---------- */
+  footer{background:var(--roxo-escuro);color:#cdc4f5;padding:34px 0;margin-top:72px}
+  .rodape{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .rodape .logo{color:#fff}
+  .rodape .logo span{color:var(--violeta-claro)}
+  .rodape a{color:#fff;font-weight:600}
+  .rodape small{display:block;width:100%;text-align:center;margin-top:14px;color:#a79fd1}
+
+  /* Botão flutuante */
+  .wa-flutuante{
+    position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;
+    background:var(--verde-wa);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .15s ease;
+  }
+  .wa-flutuante:hover{transform:scale(1.07)}
+  .wa-flutuante svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container topo">
+    <a class="logo" href="#">2k<span>click</span></a>
+    <nav>
+      <a href="#para-quem">Para quem é</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn-wa pequeno" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Demonstração
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="selo">Loja online de pedidos</span>
+      <h1>Sua loja online para pedidos, <em>sem comissão</em></h1>
+      <p>O 2kclick é a página de pedidos do seu negócio: você cadastra seus produtos, compartilha o seu link e o cliente faz o pedido sozinho, de forma simples e organizada. Sem pagar comissão por pedido para aplicativo nenhum.</p>
+      <a class="btn-wa" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Peça uma demonstração
+      </a>
+      <ul class="garantias">
+        <li>Sem comissão por pedido</li>
+        <li>Seu próprio link de vendas</li>
+        <li>Funciona no celular do cliente</li>
+      </ul>
+    </div>
+    <div class="mascote-wrap">
+      <div class="mascote-card">
+        <img src="assets/mascote-2kclick.webp" alt="Mascote do 2kclick acenando: um robozinho branco e roxo com o símbolo 2K no peito" width="800" height="800">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARA QUEM É -->
+<section id="para-quem">
+  <div class="container">
+    <div class="titulo-secao">
+      <h2>Para quem é o 2kclick?</h2>
+      <p>Se você vende e recebe pedidos, o 2kclick organiza isso para você — do restaurante da esquina ao distribuidor.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="icone" aria-hidden="true">🍔</div>
+        <h3>Restaurantes e delivery</h3>
+        <p>Cardápio digital completo para o cliente montar o pedido sem baixar aplicativo: ele escolhe os itens, os adicionais e manda direto para você.</p>
+        <ul>
+          <li>Cardápio com fotos e adicionais</li>
+          <li>Entrega ou retirada no balcão</li>
+          <li>Pedido chega organizado, sem erro de anotação</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icone" aria-hidden="true">📦</div>
+        <h3>Atacado e varejo</h3>
+        <p>Sua loja com catálogo online para o cliente consultar os produtos e fechar o pedido pelo link — ideal para reposição, encomendas e vendas pelo WhatsApp.</p>
+        <ul>
+          <li>Catálogo de produtos sempre atualizado</li>
+          <li>Carrinho de compras simples e direto</li>
+          <li>Receba pedidos a qualquer hora do dia</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" class="fundo-lilas">
+  <div class="container">
+    <div class="titulo-secao">
+      <h2>Como funciona</h2>
+      <p>Em três passos, sua loja de pedidos está no ar.</p>
+    </div>
+    <div class="passos">
+      <article class="passo">
+        <div class="numero">1</div>
+        <h3>Cadastre seus produtos</h3>
+        <p>Monte seu catálogo com fotos, descrições e preços no seu painel. Atualizou um produto? A sua loja muda na hora.</p>
+      </article>
+      <article class="passo">
+        <div class="numero">2</div>
+        <h3>Compartilhe seu link</h3>
+        <p>Divulgue o link da sua loja no WhatsApp, nas redes sociais e onde mais seus clientes estiverem. Sem baixar aplicativo.</p>
+      </article>
+      <article class="passo">
+        <div class="numero">3</div>
+        <h3>Receba os pedidos organizados</h3>
+        <p>Cada pedido chega completo e organizado no seu painel e no seu WhatsApp, pronto para preparar, separar e entregar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="container">
+    <div class="titulo-secao">
+      <h2>Recursos pensados para vender</h2>
+      <p>Tudo o que a sua loja precisa para receber pedidos sem complicação — e sem comissão por pedido.</p>
+    </div>
+    <div class="recursos">
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">📖</div>
+        <h3>Catálogo digital</h3>
+        <p>Produtos com foto, descrição e preço, organizados por categorias, com a cara da sua loja.</p>
+      </article>
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">🛒</div>
+        <h3>Carrinho de compras</h3>
+        <p>O cliente monta o pedido com calma, confere tudo e confirma em poucos toques.</p>
+      </article>
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">🛵</div>
+        <h3>Entrega ou retirada</h3>
+        <p>Você define como trabalha: entrega no endereço do cliente, retirada no local, ou os dois.</p>
+      </article>
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">💳</div>
+        <h3>Formas de pagamento</h3>
+        <p>Pix, cartão, dinheiro e as formas que o seu negócio já usa — o cliente escolhe na hora do pedido.</p>
+      </article>
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">🔔</div>
+        <h3>Pedido no WhatsApp e no painel</h3>
+        <p>O pedido chega avisando você na hora: acompanhe tudo pelo painel e pelo WhatsApp.</p>
+      </article>
+      <article class="recurso">
+        <div class="icone" aria-hidden="true">🔗</div>
+        <h3>Seu link, sua loja</h3>
+        <p>Um endereço só seu para divulgar onde quiser. O cliente compra de você — não da plataforma.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL / CONTATO -->
+<section id="contato" style="padding-top:0">
+  <div class="container">
+    <div class="cta-final">
+      <h2>Pronto para receber pedidos sem pagar comissão?</h2>
+      <p>Fale com a gente no WhatsApp e peça uma demonstração sem compromisso. A gente mostra a loja funcionando com a cara do seu negócio.</p>
+      <a class="btn-wa" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Peça uma demonstração
+      </a>
+      <p class="contato">
+        WhatsApp: <a href="https://wa.me/5585987653651" target="_blank" rel="noopener">(85) 98765-3651</a><br>
+        E-mail: <a href="mailto:kinforsistema@gmail.com">kinforsistema@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container rodape">
+    <span class="logo">2k<span>click</span></span>
+    <span>Loja online de pedidos para restaurantes, delivery, atacado e varejo.</span>
+    <a href="https://wa.me/5585987653651" target="_blank" rel="noopener">WhatsApp (85) 98765-3651</a>
+    <small>© 2026 2kclick — Todos os direitos reservados.</small>
+  </div>
+</footer>
+
+<a class="wa-flutuante" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%202kclick." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+</body>
+</html>
