@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://2kstoredev-sketch.github.io/2kclick-site/sitemap.xml
